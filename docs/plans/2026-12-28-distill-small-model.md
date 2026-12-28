@@ -1,0 +1,22 @@
+# Teach a small local model to write gate-passing maps (2026-12-28)
+
+Idea from a video on models improving their own weights (likely MIT's SEAL; not verified).
+Goal: a small local model that turns a one-line design brief into a map that passes gate-lint.
+
+## Pieces (in `distill/`)
+- `prompt.py`: the one fixed prompt (rules + brief). Same for teacher data, training, eval.
+- `layout.py`: the model writes a short JSON layout. It's converted to a MASTER and graded by
+  the real `phase2` gate-lint. The converter never repairs mistakes.
+- `teacher/*.jsonl`: examples written by Claude in Claude Code (no API spend).
+- `grade_teacher.py`: grades every example and writes `data/train.jsonl` (passing only).
+- `render_maps.py`: top-down picture of any batch, PASS/FAIL marked.
+
+## Steps
+1. Baseline: small model (e.g. Qwen 0.5B–3B) on held-out briefs, scored by pass rate. Needs Doug's machine.
+2. Teacher -> student: LoRA fine-tune on train.jsonl, re-score.
+3. Self-edit loop (the video's idea): student writes its own examples, keep the ones that raise
+   its pass rate after a quick update. Only worth it if step 2 leaves a gap.
+
+## Status
+- 2026-12-28: tooling + tests done; batch_01 = 30 teacher maps, 30/30 pass gate-lint.
+- Next: more batches (target 200-300) plus 30 held-out eval briefs; Doug's GPU specs decide the model.

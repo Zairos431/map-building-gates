@@ -1,0 +1,171 @@
+"""Compact JSON layout <-> MASTER_GAME.md, graded by gate-lint.
+
+A small model is asked to write only the creative/spatial part of a map:
+rooms, doors, colors, grunts, health packs and the start point, as 2D [x, z]
+positions. ``layout_to_master`` adds the fixed parts (frontmatter constants,
+height 3.0, floor_y 0.0, y offsets) and renders a MASTER that the real
+``phase2.gates`` lint reads. The converter never repairs a mistake: what the
+model wrote is what gets graded.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+
+from phase2.gates import lint_text
+from phase2.schema import (
+    BEGINNER_FLOOR_Y,
+    DEFAULT_HEIGHT,
+    DETERMINISTIC_GATES,
+    GENERALISTIC_GATES,
+    GRUNT_Y_OFFSET,
+    ITEM_Y_OFFSET,
+    SIDE_NAMES,
+    SPAWN_Y_OFFSET,
+    fmt_list,
+    fmt_num,
+)
+
+
+class LayoutError(ValueError):
+    """The text is not a usable layout (bad JSON or missing keys)."""
+
+
+@dataclass
+class Grade:
+    ok: bool
+    failed: list[str] = field(default_factory=list)  # gate ids, or "PARSE"
+    detail: list[str] = field(default_factory=list)
+    master: str = ""
+
+
+def extract_json(text: str) -> dict:
+    """Take the first {...} object out of model output (tolerates code fences)."""
+    start = text.find("{")
+    end = text.rfind("}")
+    if start < 0 or end <= start:
+        raise LayoutError("no JSON object found")
+    try:
+        value = json.loads(text[start : end + 1])
+    except json.JSONDecodeError as exc:
+        raise LayoutError(f"invalid JSON: {exc}") from exc
+    if not isinstance(value, dict):
+        raise LayoutError("top level must be an object")
+    return value
+
+
+def _pt2(raw: object, label: str) -> tuple[float, float]:
+    if (
+        not isinstance(raw, list)
+        or len(raw) != 2
+        or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in raw)
+    ):
+        raise LayoutError(f"{label} must be [x, z]")
+    return float(raw[0]), float(raw[1])
+
+
+def _need(obj: dict, key: str, label: str) -> object:
+    if key not in obj:
+        raise LayoutError(f"{label} is missing {key!r}")
+    return obj[key]
+
+
+def layout_to_master(layout: dict) -> str:
+    title = str(layout.get("title", "Untitled Slice"))
+    start_id = str(_need(layout, "start", "layout"))
+    goal_id = str(_need(layout, "goal", "layout"))
+    sx, sz = _pt2(_need(layout, "start_pos", "layout"), "start_pos")
+    rooms = _need(layout, "rooms", "layout")
+    palette = _need(layout, "palette", "layout")
+    grunts = layout.get("grunts", [])
+    health = layout.get("health", [])
+    if not isinstance(rooms, list) or not isinstance(palette, dict):
+        raise LayoutError("rooms must be a list and palette an object")
+    if not isinstance(grunts, list) or not isinstance(health, list):
+        raise LayoutError("grunts and health must be lists")
+
+    lines = [
+        "---",
+        "schema_version: 1",
+        "game_id: distill_sample",
+        f"title: {title}",
+        "mode: progression",
+        "status: draft",
+        "target: home_fps",
+        "target_map: fresh_demo",
+        "win: all_grunts_down",
+        f"start_room_id: {start_id}",
+        f"goal_room_id: {goal_id}",
+        f"start_pos: {fmt_list((sx, BEGINNER_FLOOR_Y + SPAWN_Y_OFFSET, sz))}",
+        "units: meters",
+        "growth_axis: minus_z",
+        "---",
+        "",
+        f"# {title}",
+        "",
+        "## Map layout",
+        "",
+    ]
+    for i, room in enumerate(rooms):
+        if not isinstance(room, dict):
+            raise LayoutError(f"rooms[{i}] must be an object")
+        rid = str(_need(room, "id", f"rooms[{i}]"))
+        center = _pt2(_need(room, "center", rid), f"{rid}.center")
+        size = _pt2(_need(room, "size", rid), f"{rid}.size")
+        sides = _need(room, "sides", rid)
+        if not isinstance(sides, dict):
+            raise LayoutError(f"{rid}.sides must be an object")
+        side_txt = ", ".join(f"{s}: {sides.get(s, 'wall')}" for s in SIDE_NAMES)
+        lines += [
+            f"### Room: {rid}",
+            f"- purpose: {room.get('purpose', 'transit')}",
+            f"- center: {fmt_list(center)}",
+            f"- size: {fmt_list(size)}",
+            f"- height: {fmt_num(DEFAULT_HEIGHT)}",
+            f"- floor_y: {fmt_num(BEGINNER_FLOOR_Y)}",
+            f"- color: {room.get('color', '')}",
+            f"- look: {room.get('look', 'bunker')}",
+            f"- sides: {{{side_txt}}}",
+            "",
+        ]
+    lines += ["## Palette"]
+    for name, rgb in palette.items():
+        lines.append(f"- {name}: {json.dumps(rgb)}")
+    lines += ["", "## Enemies & spawns", "| id | kind | room | pos [x,y,z] or \"auto\" | tier | notes |", "| --- | --- | --- | --- | --- | --- |"]
+    for i, g in enumerate(grunts):
+        if not isinstance(g, dict):
+            raise LayoutError(f"grunts[{i}] must be an object")
+        x, z = _pt2(_need(g, "pos", f"grunts[{i}]"), f"grunts[{i}].pos")
+        pos = fmt_list((x, BEGINNER_FLOOR_Y + GRUNT_Y_OFFSET, z))
+        lines.append(f"| {_need(g, 'id', f'grunts[{i}]')} | grunt | {_need(g, 'room', f'grunts[{i}]')} | {pos} | all | - |")
+    lines += ["", "## Items / pickups", "| id | kind | room | pos [x,y,z] or \"auto\" | tier | notes |", "| --- | --- | --- | --- | --- | --- |"]
+    for i, h in enumerate(health):
+        if not isinstance(h, dict):
+            raise LayoutError(f"health[{i}] must be an object")
+        x, z = _pt2(_need(h, "pos", f"health[{i}]"), f"health[{i}].pos")
+        pos = fmt_list((x, BEGINNER_FLOOR_Y + ITEM_Y_OFFSET, z))
+        lines.append(f"| {_need(h, 'id', f'health[{i}]')} | health_pack | {_need(h, 'room', f'health[{i}]')} | {pos} | all | - |")
+    lines += ["", "## Gates", "", "### Deterministic", "| Gate ID | Check | Value | Status |", "| --- | --- | --- | --- |"]
+    for gid, check in DETERMINISTIC_GATES:
+        lines.append(f"| {gid} | {check} | see lint | claimed |")
+    lines += ["", "### Generalistic", "| Gate ID | Field | Default | human_touch |", "| --- | --- | --- | --- |"]
+    for gid, fname in GENERALISTIC_GATES:
+        lines.append(f"| {gid} | {fname} | from layout | optional |")
+    return "\n".join(lines) + "\n"
+
+
+def grade_text(text: str) -> Grade:
+    """Grade raw model output. ok only when every D-* gate passes."""
+    try:
+        master = layout_to_master(extract_json(text))
+    except LayoutError as exc:
+        return Grade(ok=False, failed=["PARSE"], detail=[str(exc)])
+    report = lint_text(master)
+    failed = [r.gate_id for r in report.results if not r.ok]
+    detail = [f"HOLE {h}" for h in report.holes] + [
+        f"{r.gate_id} {r.detail}" for r in report.results if not r.ok
+    ]
+    if report.holes:
+        failed.append("HOLE")
+    return Grade(ok=report.ok, failed=failed, detail=detail, master=master)
