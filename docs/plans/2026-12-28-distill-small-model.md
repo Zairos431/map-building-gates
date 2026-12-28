@@ -19,4 +19,7 @@ Goal: a small local model that turns a one-line design brief into a map that pas
 
 ## Status
 - 2026-12-28: tooling + tests done; batch_01 = 30 teacher maps, 30/30 pass gate-lint.
-- Next: more batches (target 200-300) plus 30 held-out eval briefs; Doug's GPU specs decide the model.
+- 2026-12-28: batch_02 = 40 more maps aimed at gaps in batch_01 (off-center starts, side-door chains,
+  U-turns, rooms behind spawn, open-plan, terse/casual briefs). 70/70 pass.
+- 2026-12-28: `eval/briefs.jsonl` = 30 held-out briefs, never trained on. Scored by gate-lint only.
+- Next: more batches toward 200-300; Doug's GPU specs decide the model.

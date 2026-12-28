@@ -1,0 +1,30 @@
+{"id": "eval_001", "brief": "Two rooms: a medium start room and a goal room with three grunts."}
+{"id": "eval_002", "brief": "Four rooms in a straight line with a grunt in the last two."}
+{"id": "eval_003", "brief": "Turn left after the first room, then the goal is straight ahead to the west."}
+{"id": "eval_004", "brief": "Turn right twice to reach the goal."}
+{"id": "eval_005", "brief": "A start room with a health closet on its east side and the goal to the south."}
+{"id": "eval_006", "brief": "A narrow corridor that leads into a wide arena with four grunts."}
+{"id": "eval_007", "brief": "Three rooms joined only by open walls, one grunt in the middle."}
+{"id": "eval_008", "brief": "The goal is reached from a side door on its west wall."}
+{"id": "eval_009", "brief": "Loop map: two paths from the start meet again at the goal."}
+{"id": "eval_010", "brief": "A big start room, a tiny 4 by 4 connector, and a big goal room."}
+{"id": "eval_011", "brief": "Start off to the east side of the map, goal to the south-west."}
+{"id": "eval_012", "brief": "Five rooms with one dead-end alcove that holds a health pack and a grunt."}
+{"id": "eval_013", "brief": "quick 2 room map, 1 grunt, no health"}
+{"id": "eval_014", "brief": "An east-west hallway with the start at one end and the goal hanging off the other end."}
+{"id": "eval_015", "brief": "Every room has exactly one grunt. Four rooms total."}
+{"id": "eval_016", "brief": "A goal room 16 meters wide with grunts in each corner."}
+{"id": "eval_017", "brief": "Go through a long side-door chain heading west."}
+{"id": "eval_018", "brief": "A T-junction where both arms are dead ends with health and the goal is straight on."}
+{"id": "eval_019", "brief": "Three rooms that drift east, doors slightly offset."}
+{"id": "eval_020", "brief": "A room behind the spawn holds a health pack; the goal is ahead."}
+{"id": "eval_021", "brief": "Start in a closet, then a big hall, then the goal room with two grunts."}
+{"id": "eval_022", "brief": "Six rooms in a zigzag pattern, ending in the goal."}
+{"id": "eval_023", "brief": "Rooms get smaller toward the goal."}
+{"id": "eval_024", "brief": "A wide start that splits into two lanes that never rejoin; only one lane leads to the goal."}
+{"id": "eval_025", "brief": "The goal room is a long hall running east-west, entered from its north side."}
+{"id": "eval_026", "brief": "An office: lobby, a hallway, and three side rooms, one of which is the goal."}
+{"id": "eval_027", "brief": "Two side-by-side starting rooms joined by an open wall, then a door to the goal."}
+{"id": "eval_028", "brief": "Middle room with doors on all four sides; the goal is to the west."}
+{"id": "eval_029", "brief": "Exit the start through its west door, walk south, then east into the goal."}
+{"id": "eval_030", "brief": "A very small map that still has a corridor between the start and the goal."}
