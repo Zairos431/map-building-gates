@@ -31,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--briefs", default=str(ROOT / "distill" / "eval" / "briefs.jsonl"))
     parser.add_argument("--out", required=True)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--format", choices=["center", "bounds"], default="center")
     parser.add_argument("--batch", type=int, default=6)
     parser.add_argument("--max-new-tokens", type=int, default=1200)
     args = parser.parse_args(argv)
@@ -58,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     for i in range(0, len(briefs), args.batch):
         chunk = briefs[i : i + args.batch]
         prompts = [
-            tok.apply_chat_template(chat(b["brief"]), tokenize=False, add_generation_prompt=True)
+            tok.apply_chat_template(chat(b["brief"], fmt=args.format), tokenize=False, add_generation_prompt=True)
             for b in chunk
         ]
         enc = tok(prompts, return_tensors="pt", padding=True)

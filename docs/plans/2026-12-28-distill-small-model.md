@@ -22,4 +22,11 @@ Goal: a small local model that turns a one-line design brief into a map that pas
 - 2026-12-28: batch_02 = 40 more maps aimed at gaps in batch_01 (off-center starts, side-door chains,
   U-turns, rooms behind spawn, open-plan, terse/casual briefs). 70/70 pass.
 - 2026-12-28: `eval/briefs.jsonl` = 30 held-out briefs, never trained on. Scored by gate-lint only.
-- Next: more batches toward 200-300; Doug's GPU specs decide the model.
+- 2026-12-28: no GPU, so everything runs on CPU in the cloud session (Qwen2.5-0.5B-Instruct, LoRA).
+- Baseline (untrained): 0/30. Every answer had the wrong JSON shape.
+- LoRA v1 (110 maps, center/size format, 29 min CPU): 5/30 pass, 30/30 parse.
+  Failures are door geometry: walls off by ~1 m (center +/- half size math) and doors on the wrong wall.
+- Batches 4-8 brought teacher maps to 248/248 passing.
+- Change: "bounds" format. Rooms give edges x:[min,max], z:[min,max], so neighbors share a copied number.
+  Same gate-lint grades it. LoRA v2 = 248 maps, bounds format (changes two things at once vs v1;
+  a center-format 248 run would separate them if the gain is unclear).

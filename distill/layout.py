@@ -111,8 +111,14 @@ def layout_to_master(layout: dict) -> str:
         if not isinstance(room, dict):
             raise LayoutError(f"rooms[{i}] must be an object")
         rid = str(_need(room, "id", f"rooms[{i}]"))
-        center = _pt2(_need(room, "center", rid), f"{rid}.center")
-        size = _pt2(_need(room, "size", rid), f"{rid}.size")
+        if "x" in room and "z" in room:  # bounds format: "x": [x0, x1], "z": [z0, z1]
+            x0, x1 = _pt2(room["x"], f"{rid}.x")
+            z0, z1 = _pt2(room["z"], f"{rid}.z")
+            center = ((x0 + x1) / 2.0, (z0 + z1) / 2.0)
+            size = (x1 - x0, z1 - z0)
+        else:
+            center = _pt2(_need(room, "center", rid), f"{rid}.center")
+            size = _pt2(_need(room, "size", rid), f"{rid}.size")
         sides = _need(room, "sides", rid)
         if not isinstance(sides, dict):
             raise LayoutError(f"{rid}.sides must be an object")
@@ -153,6 +159,28 @@ def layout_to_master(layout: dict) -> str:
     for gid, fname in GENERALISTIC_GATES:
         lines.append(f"| {gid} | {fname} | from layout | optional |")
     return "\n".join(lines) + "\n"
+
+
+def to_bounds(layout: dict) -> dict:
+    """Rewrite center/size rooms as x/z bounds, key order kept readable."""
+    out = dict(layout)
+    rooms = []
+    for room in layout["rooms"]:
+        (cx, cz), (w, d) = room["center"], room["size"]
+        new = {"id": room["id"], "purpose": room.get("purpose", "transit")}
+        new["x"] = [_clean(cx - w / 2), _clean(cx + w / 2)]
+        new["z"] = [_clean(cz - d / 2), _clean(cz + d / 2)]
+        for key in ("color", "look", "sides"):
+            if key in room:
+                new[key] = room[key]
+        rooms.append(new)
+    out["rooms"] = rooms
+    return out
+
+
+def _clean(v: float) -> float | int:
+    v = round(v, 3)
+    return int(v) if v == int(v) else v
 
 
 def grade_text(text: str) -> Grade:

@@ -105,5 +105,23 @@ class DistillGraderTest(unittest.TestCase):
         self.assertIn("D-ID-01", result.failed)
 
 
+
+class BoundsFormatTest(unittest.TestCase):
+    def test_bounds_matches_center(self) -> None:
+        from distill.layout import to_bounds
+
+        bounded = to_bounds(GOOD)
+        self.assertEqual(bounded["rooms"][0]["x"], [-3, 3])
+        self.assertEqual(bounded["rooms"][0]["z"], [-6, 0])
+        self.assertTrue(grade(bounded).ok)
+
+    def test_bounds_gap_fails(self) -> None:
+        from distill.layout import to_bounds
+
+        bounded = to_bounds(GOOD)
+        bounded["rooms"][2]["z"] = [-25, -15]  # 1 m gap below mid (z_min -14)
+        self.assertIn("D-EXIT-02", grade(bounded).failed)
+
+
 if __name__ == "__main__":
     unittest.main()
