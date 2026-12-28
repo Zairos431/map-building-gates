@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  30%|███       | 87/290 [00:00<00:00, 830.31it/s]Loading weights:  80%|████████  | 232/290 [00:00<00:00, 1144.19it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1219.96it/s]
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+110 examples, avg 789 tokens
+step 5/83 loss 0.8518 (105s)
+step 10/83 loss 0.5007 (207s)
