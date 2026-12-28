@@ -4,3 +4,4 @@ roundtrip_runs/*
 !roundtrip_runs/README.md
 distill/data/*.png
 distill/data/*.html
+distill/runs/train_lora_v2.log
