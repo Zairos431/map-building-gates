@@ -3,3 +3,5 @@ trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
 110 examples, avg 789 tokens
 step 5/83 loss 0.8518 (105s)
 step 10/83 loss 0.5007 (207s)
+step 15/83 loss 0.3672 (307s)
+step 20/83 loss 0.3352 (418s)
