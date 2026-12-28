@@ -33,7 +33,19 @@ def _rgb(v) -> str:
         return "#888"
 
 
+def _as_center(layout: dict) -> dict:
+    """Bounds-format rooms (x:[min,max], z:[min,max]) -> center/size, for drawing."""
+    rooms = []
+    for r in layout.get("rooms", []):
+        if "x" in r and "z" in r and "center" not in r:
+            (x0, x1), (z0, z1) = r["x"], r["z"]
+            r = {**r, "center": [(x0 + x1) / 2, (z0 + z1) / 2], "size": [x1 - x0, z1 - z0]}
+        rooms.append(r)
+    return {**layout, "rooms": rooms}
+
+
 def svg_for(layout: dict) -> str:
+    layout = _as_center(layout)
     rooms = layout.get("rooms", [])
     xs, zs = [], []
     for r in rooms:
@@ -86,6 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", nargs="+", help="jsonl files with {id, brief, layout}")
     parser.add_argument("--out", required=True)
+    parser.add_argument("--title", default="Teacher maps")
     args = parser.parse_args(argv)
     cards = []
     for path in args.inputs:
@@ -104,13 +117,13 @@ def main(argv: list[str] | None = None) -> int:
                 f'{"PASS" if ok else "FAIL"}</div><div class="brief">{html.escape(row["brief"])}</div>{pic}</div>'
             )
     page = (
-        "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Teacher maps</title><style>"
+        "<!DOCTYPE html><html><head><meta charset='utf-8'><title>"+html.escape(args.title)+"</title><style>"
         "body{background:#1b1d21;color:#ddd;font:12px system-ui;margin:16px}"
         ".grid{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}"
         ".card{background:#262930;border:2px solid #3a3f48;border-radius:8px;padding:8px;width:250px}"
         ".card.bad{border-color:#ff3b30}.hd{font-weight:600;margin-bottom:2px}.brief{color:#9aa;margin-bottom:6px;min-height:42px}"
         "svg{max-width:234px;height:auto;display:block;margin:auto}"
-        "</style></head><body><h2>Teacher maps (top-down; start at top, map grows down = -Z)</h2>"
+        "</style></head><body><h2>"+html.escape(args.title)+" (top-down; start at top, map grows down = -Z)</h2>"
         "<p>green = start · red = grunt · white cross = health · white gap = door · dashed = open side</p>"
         f"<div class='grid'>{''.join(cards)}</div></body></html>"
     )

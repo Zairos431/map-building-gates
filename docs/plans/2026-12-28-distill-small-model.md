@@ -30,3 +30,9 @@ Goal: a small local model that turns a one-line design brief into a map that pas
 - Change: "bounds" format. Rooms give edges x:[min,max], z:[min,max], so neighbors share a copied number.
   Same gate-lint grades it. LoRA v2 = 248 maps, bounds format (changes two things at once vs v1;
   a center-format 248 run would separate them if the gain is unclear).
+- LoRA v2 result: 12/30 pass (v1 5/30, baseline 0/30). 65 min train, 4.5 min eval, final loss ~0.15.
+  The 1 m gaps are gone: rooms now sit flush. All passes are straight north-south chains or one-room-off
+  layouts. Failures are mostly turns: a room placed beside another with its door on the wrong wall
+  (eval_008, 024, 028 put the goal off to the side with a top door). Gates: D-EXIT-02/03 x17, D-EXIT-01 x15.
+- Next: targeted teacher batch of turn/side-door maps (east/west neighbors with x-side doors), then v3.
+  Size vs format still not separated (would cost another ~65 min center-format run).
