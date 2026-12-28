@@ -5,3 +5,4 @@ roundtrip_runs/*
 distill/data/*.png
 distill/data/*.html
 distill/runs/train_lora_v2.log
+distill/runs/lora_v2_eval.log
