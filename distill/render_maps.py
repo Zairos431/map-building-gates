@@ -41,6 +41,16 @@ def _as_center(layout: dict) -> dict:
             (x0, x1), (z0, z1) = r["x"], r["z"]
             r = {**r, "center": [(x0 + x1) / 2, (z0 + z1) / 2], "size": [x1 - x0, z1 - z0]}
         rooms.append(r)
+    if isinstance(layout.get("links"), list):
+        try:
+            from layout import _sides_from_links
+        except ImportError:
+            from distill.layout import _sides_from_links
+        try:
+            sides, _ = _sides_from_links(rooms, layout["links"])
+            rooms = [r if r.get("sides") else {**r, "sides": sides.get(r.get("id"), {})} for r in rooms]
+        except Exception:
+            pass
     return {**layout, "rooms": rooms}
 
 
