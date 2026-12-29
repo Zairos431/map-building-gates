@@ -59,3 +59,12 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   9/351 teacher maps had a wide open wall meeting doors from two rooms; those links become "open".
   All 351 pass in links format. 68 tests pass. Backups of the old converter/prompt in backups/.
 - LoRA v4 = 351 maps (batches 1-11), links format. Changes format AND adds batches 10-11 vs v3.
+
+### 2026-12-29: run 4 result (links format, 351 maps)
+- **18/30 pass** (baseline 0, v1 5, v2 12, v3 11). Versus v3 per brief: 8 gained, 1 lost.
+- Wrong-wall labels are gone by design (the converter picks the wall). Remaining failures are geometry:
+  rooms linked but not touching (9 maps, "LINK ... do not share an edge"), overlaps (4), a missing grunt in 2.
+- Turn briefs are still weak (eval_004 "turn right twice" goes straight; eval_018 "T-junction" is a straight line).
+  A gate pass does not mean the map matches the brief.
+- Caveat: v4 changed both the format and the data size (+63 maps), so the gain can't be fully split between them.
+- Trainer now saves resumable checkpoints every 20 steps (the first v4 attempt hit the 2-hour job limit at step 240).
