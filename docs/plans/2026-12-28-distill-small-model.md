@@ -44,3 +44,5 @@ Goal: a small local model that turns a one-line design brief into a map that pas
 - batch_10 = 39 maps for run 4 (not in v3): grunts in corners/along walls kept 1 m inside (v2 D-ENEMY-02),
   branchy layouts with side rooms on both sides (v2 D-ROOM-03 overlaps), mixed room sizes on turns.
   327/327 pass; max word overlap with eval briefs 0.35; checked by eye.
+- batch_11 = 24 maps whose briefs give exact sizes and counts (room dims, grunt/health/room totals).
+  351/351 pass; max word overlap with eval briefs 0.43; counts checked by eye against renders.
