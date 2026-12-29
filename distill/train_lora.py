@@ -32,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--rank", type=int, default=16)
     parser.add_argument("--grad-accum", type=int, default=4)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--ckpt-every", type=int, default=20, help="save a resumable checkpoint every N steps")
+    parser.add_argument("--resume", action="store_true", help="continue from <out>/ckpt.pt if it exists")
     args = parser.parse_args(argv)
 
     import torch
@@ -76,7 +78,23 @@ def main(argv: list[str] | None = None) -> int:
     order: list[int] = []
     t0, step, seen, running = time.time(), 0, 0, 0.0
     n_micro = int(len(examples) * args.epochs)
-    for micro in range(n_micro):
+    ckpt = Path(args.out) / "ckpt.pt"
+    start = 0
+    trainable = [n for n, p in model.named_parameters() if p.requires_grad]
+    if args.resume and ckpt.exists():
+        st = torch.load(ckpt, weights_only=False)
+        params = dict(model.named_parameters())
+        with torch.no_grad():
+            for n in trainable:
+                params[n].copy_(st["weights"][n])
+        opt.load_state_dict(st["opt"])
+        sched.load_state_dict(st["sched"])
+        random.setstate(st["py_rng"])
+        torch.set_rng_state(st["torch_rng"])
+        order, start, step, seen = st["order"], st["micro"], st["step"], st["seen"]
+        t0 -= st["elapsed"]
+        print(f"resumed from step {step} (micro {start})", flush=True)
+    for micro in range(start, n_micro):
         if not order:
             order = list(range(len(examples)))
             random.shuffle(order)
@@ -94,8 +112,29 @@ def main(argv: list[str] | None = None) -> int:
             if step % 5 == 0 or step == steps_total:
                 print(f"step {step}/{steps_total} loss {running / 5:.4f} ({time.time() - t0:.0f}s)", flush=True)
                 running = 0.0
+            if args.ckpt_every and step % args.ckpt_every == 0 and micro < n_micro - 1:
+                Path(args.out).mkdir(parents=True, exist_ok=True)
+                params = dict(model.named_parameters())
+                torch.save(
+                    {
+                        "weights": {n: params[n].detach().clone() for n in trainable},
+                        "opt": opt.state_dict(),
+                        "sched": sched.state_dict(),
+                        "py_rng": random.getstate(),
+                        "torch_rng": torch.get_rng_state(),
+                        "order": list(order),
+                        "micro": micro + 1,
+                        "step": step,
+                        "seen": seen,
+                        "elapsed": time.time() - t0,
+                    },
+                    ckpt.with_suffix(".tmp"),
+                )
+                ckpt.with_suffix(".tmp").replace(ckpt)
 
     model.save_pretrained(args.out)
+    if ckpt.exists():
+        ckpt.unlink()
     print(f"saved adapter -> {args.out} in {time.time() - t0:.0f}s")
     return 0
 
