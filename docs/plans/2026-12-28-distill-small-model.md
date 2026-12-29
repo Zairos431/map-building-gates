@@ -53,3 +53,9 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   marks start's door minus_z instead of minus_x. The model can't map "neighbour is west" -> "minus_x".
 - Proposed v4: drop per-room side labels; the model lists links (room_a, room_b, door/open) and the
   converter works out which wall from the geometry. Gate-lint still checks flushness and door overlap.
+- 2026-12-29: "links" format added (Doug approved). Rooms give x/z bounds only; "links": [[a, b, door|open]]
+  says which rooms connect; the converter picks the wall from the geometry, never moves anything.
+  A link between rooms that don't share an edge sets no door (gate-lint fails the exits; detail says LINK).
+  9/351 teacher maps had a wide open wall meeting doors from two rooms; those links become "open".
+  All 351 pass in links format. 68 tests pass. Backups of the old converter/prompt in backups/.
+- LoRA v4 = 351 maps (batches 1-11), links format. Changes format AND adds batches 10-11 vs v3.

@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--briefs", default=str(ROOT / "distill" / "eval" / "briefs.jsonl"))
     parser.add_argument("--out", required=True)
     parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--format", choices=["center", "bounds"], default="center")
+    parser.add_argument("--format", choices=["center", "bounds", "links"], default="center")
     parser.add_argument("--batch", type=int, default=6)
     parser.add_argument("--max-new-tokens", type=int, default=1200)
     args = parser.parse_args(argv)

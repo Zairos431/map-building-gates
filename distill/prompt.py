@@ -5,6 +5,8 @@ Two formats:
 - "bounds": rooms give their edges, "x": [x_min, x_max] and "z": [z_min, z_max].
   Neighbors then share an edge number, which a small model can copy instead of
   computing center +/- half size.
+- "links": bounds rooms with no sides; a links list says which rooms connect and
+  the converter works out the wall from the geometry (LoRA v4).
 """
 
 _COMMON_RULES = """- ids are unique snake_case across rooms, grunts and health packs; at least 2 rooms; width and depth >= 4.
@@ -41,7 +43,29 @@ Rules:
     + _COMMON_RULES
 )
 
-PROMPTS = {"center": SYSTEM, "bounds": SYSTEM_BOUNDS}
+_LINK_RULES = (
+    _COMMON_RULES.replace(
+        """- Each side is "wall", "door" or "open". Every door or open side must meet a door or open side of a neighbor on the exact same edge line.
+- A door on a z side is 3.0 wide centered on the room's center x; on an x side it is 2.2 wide centered on the room's center z. Facing doors must overlap by at least 0.5.""",
+        """- Two linked rooms must touch: one room's x_max equals the other's x_min (east-west neighbors) or one room's z_min equals the other's z_max (north-south neighbors).
+- A door between north-south neighbors is 3.0 wide centered on each room's center x, so their center x values must be within 2.5 of each other.
+- A door between east-west neighbors is 2.2 wide centered on each room's center z, so their center z values must be within 1.7 of each other.""",
+    )
+)
+
+SYSTEM_LINKS = (
+    """You design small first-person-shooter map slices as JSON.
+Return only one JSON object with keys: title, start, goal, start_pos, rooms, links, palette, grunts, health.
+
+Coordinates are meters on a flat floor, written [x, z]. x = 0 is the center line. The map grows toward -z: the goal room's center z must be lower than the start room's.
+Each room: {"id", "purpose", "x": [x_min, x_max], "z": [z_min, z_max], "color", "look"}.
+links lists which rooms connect: [["room_a", "room_b", "door"], ...]; the third item is "door" or "open" (no wall at all).
+Rules:
+"""
+    + _LINK_RULES
+)
+
+PROMPTS = {"center": SYSTEM, "bounds": SYSTEM_BOUNDS, "links": SYSTEM_LINKS}
 
 
 def user_message(brief: str) -> str:

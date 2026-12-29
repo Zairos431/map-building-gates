@@ -123,5 +123,42 @@ class BoundsFormatTest(unittest.TestCase):
         self.assertIn("D-EXIT-02", grade(bounded).failed)
 
 
+class LinksFormatTest(unittest.TestCase):
+    def setUp(self) -> None:
+        from distill.layout import to_links
+
+        self.linked = to_links(GOOD)
+
+    def test_links_match_sides(self) -> None:
+        self.assertNotIn("sides", self.linked["rooms"][0])
+        self.assertTrue(self.linked["links"])
+        self.assertTrue(grade(self.linked).ok)
+
+    def test_link_without_shared_edge_fails(self) -> None:
+        bad = copy.deepcopy(self.linked)
+        bad["rooms"][2]["z"] = [r - 1 for r in bad["rooms"][2]["z"]]  # 1 m gap
+        g = grade(bad)
+        self.assertFalse(g.ok)
+        self.assertTrue(any(d.startswith("LINK ") for d in g.detail))
+
+    def test_unknown_room_in_link_is_parse_error(self) -> None:
+        bad = copy.deepcopy(self.linked)
+        bad["links"].append(["start", "nowhere", "door"])
+        self.assertEqual(grade(bad).failed, ["PARSE"])
+
+    def test_missing_link_breaks_path(self) -> None:
+        bad = copy.deepcopy(self.linked)
+        bad["links"] = bad["links"][:1]
+        self.assertIn("D-EXIT-03", grade(bad).failed)
+
+    def test_side_is_worked_out_from_geometry(self) -> None:
+        from distill.layout import _sides_from_links
+
+        rooms = [{"id": "a", "x": [0, 6], "z": [-6, 0]}, {"id": "b", "x": [-8, 0], "z": [-7, 1]}]
+        sides, problems = _sides_from_links(rooms, [["a", "b", "door"]])
+        self.assertEqual(sides, {"a": {"minus_x": "door"}, "b": {"plus_x": "door"}})
+        self.assertEqual(problems, [])
+
+
 if __name__ == "__main__":
     unittest.main()

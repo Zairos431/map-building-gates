@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from distill.layout import grade_text, to_bounds  # noqa: E402
+from distill.layout import grade_text, to_bounds, to_links  # noqa: E402
 from distill.prompt import chat  # noqa: E402
 
 
@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--teacher", default=str(ROOT / "distill" / "teacher"))
     parser.add_argument("--out", default=str(ROOT / "distill" / "data" / "train.jsonl"))
-    parser.add_argument("--format", choices=["center", "bounds"], default="center")
+    parser.add_argument("--format", choices=["center", "bounds", "links"], default="center")
     args = parser.parse_args(argv)
 
     rows = []
@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"DUPLICATE id {row['id']}")
             return 1
         seen_ids.add(row["id"])
-        layout = to_bounds(row["layout"]) if args.format == "bounds" else row["layout"]
+        layout = {"bounds": to_bounds, "links": to_links}.get(args.format, lambda x: x)(row["layout"])
         answer = json.dumps(layout, separators=(",", ":"))
         grade = grade_text(answer)
         if grade.ok:
