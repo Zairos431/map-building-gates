@@ -46,3 +46,10 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   327/327 pass; max word overlap with eval briefs 0.35; checked by eye.
 - batch_11 = 24 maps whose briefs give exact sizes and counts (room dims, grunt/health/room totals).
   351/351 pass; max word overlap with eval briefs 0.43; counts checked by eye against renders.
+- LoRA v3 result: 11/30 (v2 12/30). No gain from the turn batch. Per brief: 3 gained, 4 lost, so
+  +/-1 on 30 briefs is noise. Turn briefs (003, 008, 011, 017, 024, 028, 029) still fail.
+  Diagnosis: placement is now mostly right (14 of 19 failing maps have every room flush against a
+  neighbour) but the side labels are wrong: e.g. eval_029 puts west_room exactly west of start, then
+  marks start's door minus_z instead of minus_x. The model can't map "neighbour is west" -> "minus_x".
+- Proposed v4: drop per-room side labels; the model lists links (room_a, room_b, door/open) and the
+  converter works out which wall from the geometry. Gate-lint still checks flushness and door overlap.
