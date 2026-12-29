@@ -41,3 +41,6 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   Leak check caught 9 briefs copied word-for-word from eval briefs while writing; all rewritten
   (max word overlap with any eval brief now 0.43). 3 briefs that didn't match their pictures fixed.
 - LoRA v3 = same recipe as v2 on 288 maps (v2's 248 + batch_09). Only the turn batch changes.
+- batch_10 = 39 maps for run 4 (not in v3): grunts in corners/along walls kept 1 m inside (v2 D-ENEMY-02),
+  branchy layouts with side rooms on both sides (v2 D-ROOM-03 overlaps), mixed room sizes on turns.
+  327/327 pass; max word overlap with eval briefs 0.35; checked by eye.
