@@ -36,3 +36,8 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   (eval_008, 024, 028 put the goal off to the side with a top door). Gates: D-EXIT-02/03 x17, D-EXIT-01 x15.
 - Next: targeted teacher batch of turn/side-door maps (east/west neighbors with x-side doors), then v3.
   Size vs format still not separated (would cost another ~65 min center-format run).
+- 2026-12-29: batch_09 = 40 turn / side-door maps (goal beside a room, E/W chains, U-turns, stairs,
+  T-junctions). Built with a placement helper so rooms sit flush and doors line up; 288/288 pass.
+  Leak check caught 9 briefs copied word-for-word from eval briefs while writing; all rewritten
+  (max word overlap with any eval brief now 0.43). 3 briefs that didn't match their pictures fixed.
+- LoRA v3 = same recipe as v2 on 288 maps (v2's 248 + batch_09). Only the turn batch changes.

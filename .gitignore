@@ -6,3 +6,5 @@ distill/data/*.png
 distill/data/*.html
 distill/runs/train_lora_v2.log
 distill/runs/lora_v2_eval.log
+distill/runs/train_lora_v3.log
+distill/runs/lora_v3_eval_live.log
