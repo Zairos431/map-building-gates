@@ -80,7 +80,18 @@ the gates idea: the AI fills a flavor gate and a script produces the result.
 
 If that works, the next step is the game-side change in step 5.
 
-## Decision for Doug
+## Decided (2026-12-30)
 
-Which material goes with which look is a taste call. A starting guess: `hall` → `tiles` or `floor1`,
-`bunker` → `stone_wall` or `metal_pattern`, `fight` → `rusted_metal`.
+Doug went with these recommendations:
+
+- **Try Material Maker first** (the first test above), with CC0 textures as the fallback if its
+  command line won't run. Terrain3D waits until outdoor maps are in scope.
+- **Starting material for each look:**
+
+  | Look | Material | Why |
+  | --- | --- | --- |
+  | `hall` | `tiles` | Clean and easy to read, so the start room feels calm |
+  | `bunker` | `stone_wall` | Heavy, solid walls |
+  | `fight` | `rusted_metal` | Rough and darker, so it feels like danger |
+
+  These are starting picks, not final. Swap any of them once they're seen in the game.
