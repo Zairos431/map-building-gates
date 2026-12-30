@@ -32,8 +32,8 @@ for people writing their own engine, and having them doesn't make Claude better 
 ## Material Maker: how it would work
 
 Checked by reading Material Maker's own code and docs (version 1.8, latest commit 2026-12-24).
-**Not verified by running it.** This cloud session couldn't download the app, and it needs a real
-graphics card.
+The cloud session couldn't run it (no download access, no graphics card). It was then run on
+Doug's PC: see "Test result" at the end.
 
 1. **Install** Material Maker 1.8 on Doug's PC. It's free under the MIT license, so it's fine for
    commercial use too.
@@ -90,8 +90,30 @@ Doug went with these recommendations:
 
   | Look | Material | Why |
   | --- | --- | --- |
-  | `hall` | `tiles` | Clean and easy to read, so the start room feels calm |
-  | `bunker` | `stone_wall` | Heavy, solid walls |
+  | `hall` | `bricks` | Closest to the cinder block the game draws now |
+  | `bunker` | `metal_pattern` | The game draws metal panels there now |
   | `fight` | `rusted_metal` | Rough and darker, so it feels like danger |
 
-  These are starting picks, not final. Swap any of them once they're seen in the game.
+  These replace a first set (tiles, stone_wall, rusted_metal) picked before looking at the game.
+  They're starting picks, not final. Swap any of them once they're seen in the game.
+
+## Test result (2026-12-30, on Doug's PC)
+
+**PASS.** Material Maker 1.8 for Windows (sha256 matched GitHub's) ran its command line on Doug's
+PC. It's built on Godot 4.7.2 and used the AMD GPU. It exported all three picks at 1024 px:
+
+- `bricks`: albedo, normal, height, ORM
+- `metal_pattern`: albedo, normal, ORM
+- `rusted_metal`: albedo and ORM only (no bump map)
+
+Findings:
+
+- The defaults look loud: bright orange bricks, red-splatter rust. Tone them down (change the
+  material's settings and export again) before they go in the game.
+- The exported `.tres` is in the old Godot 3 text format (`format=2`) even with the Godot 4 target.
+  It isn't needed: the game should load the PNGs itself.
+- **The game already has a texture per look.** `main.gd` `_surf()` picks it by look: hall = cinder
+  block, bunker = metal panels, fight = dirty cinder block. They're drawn in code at 192 px, color
+  only, with triplanar mapping, tinted by the palette color. Home FPS runs on Godot 4.7. The
+  game-side change (step 5 above) is to load albedo, normal and ORM there when the files exist, and
+  keep the code-drawn textures as the fallback.
