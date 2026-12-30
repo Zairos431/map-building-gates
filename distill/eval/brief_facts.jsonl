@@ -1,0 +1,30 @@
+{"id": "eval_001", "facts": {"rooms": 2, "goal_grunts": 3}}
+{"id": "eval_002", "facts": {"rooms": 4, "straight": true, "only_last_n_have_grunts": 2}}
+{"id": "eval_003", "facts": {"steps_regex": "^s?w+$", "goal_dir": ["west"]}}
+{"id": "eval_004", "facts": {"steps_regex": "e[^e]+e"}}
+{"id": "eval_005", "facts": {"start_neighbor": {"dir": "east", "item": "health", "dead_end": true}, "goal_dir": ["south"]}}
+{"id": "eval_006", "facts": {"narrow_before_goal": 4, "goal_width_min": 12, "goal_grunts": 4}}
+{"id": "eval_007", "facts": {"rooms": 3, "all_open": true, "grunts": 1, "grunts_in": {"mid": 1}}}
+{"id": "eval_008", "facts": {"goal_entry": ["west", "east"], "_note": "ambiguous: the west wall of the goal, or of the room before it"}}
+{"id": "eval_009", "facts": {"loop": true, "start_degree_min": 2}}
+{"id": "eval_010", "facts": {"middle_room_size": [4, 4], "start_goal_area_min": 64}}
+{"id": "eval_011", "facts": {"goal_dir": ["west", "south"]}}
+{"id": "eval_012", "facts": {"rooms": 5, "dead_end_with": ["health", "grunt"]}}
+{"id": "eval_013", "facts": {"rooms": 2, "grunts": 1, "health": 0}}
+{"id": "eval_014", "facts": {"corridor_between": 4, "goal_dir_one_of": ["east", "west"]}}
+{"id": "eval_015", "facts": {"rooms": 4, "grunts_in": {"all": 1}}}
+{"id": "eval_016", "facts": {"goal_width_min": 16, "goal_corner_grunts": true}}
+{"id": "eval_017", "facts": {"step_count_min": {"w": 3}}}
+{"id": "eval_018", "facts": {"t_junction": true}}
+{"id": "eval_019", "facts": {"rooms": 3, "x_increasing": true}}
+{"id": "eval_020", "facts": {"start_off_path_with": "health"}}
+{"id": "eval_021", "facts": {"rooms": 3, "start_area_max": 36, "start_smallest_then_bigger": true, "goal_grunts": 2}}
+{"id": "eval_022", "facts": {"rooms": 6, "zigzag": true}}
+{"id": "eval_023", "facts": {"shrinking": true}}
+{"id": "eval_024", "facts": {"start_width_min": 10, "start_degree_min": 2, "loop": false, "dead_ends_min": 1}}
+{"id": "eval_025", "facts": {"goal_long_x": true, "goal_entry": "north"}}
+{"id": "eval_026", "facts": {"rooms": 5, "goal_is_side_room": true}}
+{"id": "eval_027", "facts": {"rooms": 3, "start_open_neighbor_then_door": true}}
+{"id": "eval_028", "facts": {"max_degree_min": 4, "hub_goal_dir": "west"}}
+{"id": "eval_029", "facts": {"steps_regex": "^ws+e$"}}
+{"id": "eval_030", "facts": {"rooms_max": 3, "corridor_between": 4}}

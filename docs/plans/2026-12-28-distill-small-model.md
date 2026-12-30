@@ -90,3 +90,16 @@ Goal: a small local model that turns a one-line design brief into a map that pas
 - Some greedy passes miss the brief too (eval_006 has 3 grunts not 4; eval_015 has 3 rooms not 4, start has no grunt).
 - Lesson: gate-lint only checks the rules. We need a brief-match check (room count, grunt count, goal direction)
   before scores mean "the model did what was asked". Eye estimate: about 15/30 are both valid and on-brief.
+
+### 2026-12-30: brief check
+- `distill/eval/brief_facts.jsonl`: checkable facts per eval brief (room count, grunts, goal direction, path shape
+  as step letters, loop, dead ends, sizes...). `distill/brief_check.py` checks a layout against them. Only links
+  between rooms that touch count. eval_008 is ambiguous ("its west wall"), so either reading is accepted.
+- `distill/eval/reference_maps.jsonl`: one hand-built map per eval brief, all pass rules + facts (proves the facts
+  can be met). Eval-only: never training data.
+- Rescored (rules / on brief / both, out of 30): v1 5/0/0, v2 12/4/4, v3 11/3/3, v4 18/10/8, v5 17/10/9,
+  v5 with 4 tries 24/9/9. Retries for rules alone add no on-brief maps. The links format is the big brief gain (3 -> 10).
+- Bug found while building it: batch 12's two loop maps had their loop-closing door written under the wrong side
+  names ("mz"/"pz"), which gate-lint silently ignored, so run 5 trained on 2 "loop" maps that were not loops.
+  Fixed and the training set rebuilt. Possible gate-lint gap: unknown side names are accepted without a warning.
+- `evaluate.py --need-brief`: retries continue until a map passes rules and brief.
