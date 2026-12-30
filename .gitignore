@@ -12,3 +12,4 @@ distill/runs/train_lora_v4.log
 distill/runs/lora_v4_eval_live.log
 distill/runs/train_lora_v5.log
 distill/runs/lora_v5_eval_live.log
+distill/runs/lora_v5_tries4_live.log

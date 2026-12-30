@@ -34,6 +34,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--format", choices=["center", "bounds", "links"], default="center")
     parser.add_argument("--batch", type=int, default=6)
     parser.add_argument("--max-new-tokens", type=int, default=1200)
+    parser.add_argument("--tries", type=int, default=1,
+                        help="try 1 is greedy; failing briefs get up to N-1 more sampled tries, first pass is kept")
+    parser.add_argument("--temperature", type=float, default=0.7)
     args = parser.parse_args(argv)
 
     import torch
@@ -54,31 +57,38 @@ def main(argv: list[str] | None = None) -> int:
     if args.limit:
         briefs = briefs[: args.limit]
 
-    rows, fails = [], Counter()
+    best: dict[str, dict] = {}
     t0 = time.time()
-    for i in range(0, len(briefs), args.batch):
-        chunk = briefs[i : i + args.batch]
-        prompts = [
-            tok.apply_chat_template(chat(b["brief"], fmt=args.format), tokenize=False, add_generation_prompt=True)
-            for b in chunk
-        ]
-        enc = tok(prompts, return_tensors="pt", padding=True)
-        with torch.no_grad():
-            out = model.generate(
-                **enc, max_new_tokens=args.max_new_tokens, do_sample=False, pad_token_id=tok.pad_token_id
-            )
-        for b, seq in zip(chunk, out):
-            raw = tok.decode(seq[enc["input_ids"].shape[1] :], skip_special_tokens=True)
-            grade = grade_text(raw)
-            try:
-                layout = extract_json(raw)
-            except LayoutError:
-                layout = None
-            fails.update(grade.failed)
-            rows.append({"id": b["id"], "brief": b["brief"], "raw": raw, "layout": layout,
-                         "ok": grade.ok, "failed": grade.failed, "detail": grade.detail})
-            print(f"{b['id']} {'PASS' if grade.ok else 'FAIL ' + ','.join(grade.failed)}", flush=True)
-        print(f"  {len(rows)}/{len(briefs)} done, {time.time() - t0:.0f}s", flush=True)
+    for attempt in range(1, args.tries + 1):
+        todo = [b for b in briefs if not (b["id"] in best and best[b["id"]]["ok"])]
+        if not todo:
+            break
+        sample = attempt > 1
+        print(f"try {attempt}: {len(todo)} briefs ({'sampled' if sample else 'greedy'})", flush=True)
+        for i in range(0, len(todo), args.batch):
+            chunk = todo[i : i + args.batch]
+            prompts = [
+                tok.apply_chat_template(chat(b["brief"], fmt=args.format), tokenize=False, add_generation_prompt=True)
+                for b in chunk
+            ]
+            enc = tok(prompts, return_tensors="pt", padding=True)
+            gen = dict(do_sample=True, temperature=args.temperature, top_p=0.95) if sample else dict(do_sample=False)
+            with torch.no_grad():
+                out = model.generate(**enc, max_new_tokens=args.max_new_tokens, pad_token_id=tok.pad_token_id, **gen)
+            for b, seq in zip(chunk, out):
+                raw = tok.decode(seq[enc["input_ids"].shape[1] :], skip_special_tokens=True)
+                grade = grade_text(raw)
+                try:
+                    layout = extract_json(raw)
+                except LayoutError:
+                    layout = None
+                best[b["id"]] = {"id": b["id"], "brief": b["brief"], "raw": raw, "layout": layout,
+                                 "ok": grade.ok, "failed": grade.failed, "detail": grade.detail, "try": attempt}
+                print(f"{b['id']} {'PASS' if grade.ok else 'FAIL ' + ','.join(grade.failed)}", flush=True)
+            print(f"  try {attempt}: {i + len(chunk)}/{len(todo)} done, {time.time() - t0:.0f}s", flush=True)
+        print(f"after try {attempt}: {sum(r['ok'] for r in best.values())}/{len(briefs)} pass", flush=True)
+    rows = [best[b["id"]] for b in briefs]
+    fails = Counter(g for r in rows for g in r["failed"])
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
