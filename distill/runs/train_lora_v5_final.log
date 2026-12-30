@@ -1,0 +1,70 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:02<11:34,  2.40s/it]Loading weights:  14%|█▍        | 41/290 [00:02<00:11, 21.13it/s]Loading weights:  18%|█▊        | 51/290 [00:02<00:10, 22.85it/s]Loading weights:  20%|██        | 58/290 [00:03<00:10, 22.41it/s]Loading weights:  22%|██▏       | 63/290 [00:03<00:10, 22.16it/s]Loading weights:  23%|██▎       | 67/290 [00:03<00:10, 21.50it/s]Loading weights:  25%|██▍       | 72/290 [00:04<00:12, 17.86it/s]Loading weights:  26%|██▌       | 76/290 [00:04<00:11, 19.10it/s]Loading weights:  27%|██▋       | 79/290 [00:04<00:11, 18.36it/s]Loading weights:  28%|██▊       | 82/290 [00:05<00:15, 13.42it/s]Loading weights:  30%|███       | 88/290 [00:05<00:21,  9.55it/s]Loading weights:  35%|███▍      | 101/290 [00:06<00:12, 14.88it/s]Loading weights:  39%|███▊      | 112/290 [00:07<00:12, 14.48it/s]Loading weights:  43%|████▎     | 125/290 [00:08<00:13, 12.19it/s]Loading weights:  47%|████▋     | 136/290 [00:08<00:09, 17.06it/s]Loading weights:  49%|████▊     | 141/290 [00:08<00:08, 18.51it/s]Loading weights:  50%|█████     | 145/290 [00:09<00:09, 14.75it/s]Loading weights:  51%|█████     | 148/290 [00:09<00:10, 14.12it/s]Loading weights:  53%|█████▎    | 155/290 [00:09<00:07, 17.30it/s]Loading weights:  54%|█████▍    | 158/290 [00:10<00:08, 14.76it/s]Loading weights:  56%|█████▌    | 161/290 [00:10<00:10, 12.02it/s]Loading weights:  58%|█████▊    | 168/290 [00:10<00:08, 14.39it/s]Loading weights:  60%|█████▉    | 173/290 [00:11<00:10, 11.53it/s]Loading weights:  63%|██████▎   | 184/290 [00:11<00:06, 16.42it/s]Loading weights:  64%|██████▍   | 186/290 [00:12<00:07, 14.70it/s]Loading weights:  68%|██████▊   | 196/290 [00:12<00:05, 17.28it/s]Loading weights:  72%|███████▏  | 208/290 [00:12<00:03, 22.38it/s]Loading weights:  73%|███████▎  | 211/290 [00:13<00:03, 20.71it/s]Loading weights:  76%|███████▌  | 220/290 [00:13<00:02, 24.94it/s]Loading weights:  78%|███████▊  | 227/290 [00:13<00:02, 25.89it/s]Loading weights:  80%|████████  | 232/290 [00:14<00:02, 21.39it/s]Loading weights:  81%|████████  | 235/290 [00:14<00:02, 19.91it/s]Loading weights:  84%|████████▍ | 244/290 [00:15<00:02, 15.38it/s]Loading weights:  88%|████████▊ | 256/290 [00:15<00:01, 22.88it/s]Loading weights:  90%|████████▉ | 260/290 [00:15<00:02, 14.30it/s]Loading weights:  92%|█████████▏| 268/290 [00:16<00:01, 16.20it/s]Loading weights:  94%|█████████▍| 273/290 [00:16<00:01, 13.02it/s]Loading weights:  97%|█████████▋| 280/290 [00:17<00:00, 14.80it/s]Loading weights: 100%|██████████| 290/290 [00:17<00:00, 16.74it/s]
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+392 examples, avg 763 tokens
+step 5/294 loss 1.0292 (151s)
+step 10/294 loss 0.5820 (312s)
+step 15/294 loss 0.4559 (460s)
+step 20/294 loss 0.4024 (616s)
+step 25/294 loss 0.3751 (764s)
+step 30/294 loss 0.3438 (910s)
+step 35/294 loss 0.3111 (1052s)
+step 40/294 loss 0.3202 (1182s)
+step 45/294 loss 0.3607 (1324s)
+step 50/294 loss 0.3232 (1450s)
+step 55/294 loss 0.3300 (1581s)
+step 60/294 loss 0.3208 (1711s)
+step 65/294 loss 0.2924 (1838s)
+step 70/294 loss 0.3091 (1962s)
+step 75/294 loss 0.2725 (2093s)
+step 80/294 loss 0.2741 (2224s)
+step 85/294 loss 0.2393 (2360s)
+step 90/294 loss 0.2486 (2486s)
+step 95/294 loss 0.2659 (2639s)
+step 100/294 loss 0.2732 (2773s)
+step 105/294 loss 0.2290 (2894s)
+step 110/294 loss 0.2095 (3020s)
+step 115/294 loss 0.2073 (3158s)
+step 120/294 loss 0.2071 (3289s)
+step 125/294 loss 0.1942 (3419s)
+step 130/294 loss 0.2103 (3549s)
+step 135/294 loss 0.2023 (3689s)
+step 140/294 loss 0.2101 (3829s)
+step 145/294 loss 0.2265 (3961s)
+step 150/294 loss 0.2185 (4097s)
+step 155/294 loss 0.2109 (4239s)
+step 160/294 loss 0.2090 (4371s)
+step 165/294 loss 0.1894 (4518s)
+step 170/294 loss 0.1768 (4675s)
+step 175/294 loss 0.1785 (4828s)
+step 180/294 loss 0.2061 (4991s)
+step 185/294 loss 0.1987 (5159s)
+step 190/294 loss 0.2030 (5319s)
+step 195/294 loss 0.1823 (5469s)
+step 200/294 loss 0.1729 (5601s)
+step 205/294 loss 0.1583 (5731s)
+step 210/294 loss 0.1619 (5861s)
+step 215/294 loss 0.1548 (5991s)
+step 220/294 loss 0.1412 (6119s)
+step 225/294 loss 0.1552 (6252s)
+step 230/294 loss 0.1635 (6387s)
+step 235/294 loss 0.1460 (6520s)
+step 240/294 loss 0.1490 (6653s)
+step 245/294 loss 0.1390 (6785s)
+step 250/294 loss 0.1395 (6929s)
+step 255/294 loss 0.1493 (7070s)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 77/290 [00:00<00:00, 737.13it/s]Loading weights:  60%|█████▉    | 173/290 [00:00<00:00, 842.36it/s]Loading weights:  89%|████████▉ | 258/290 [00:00<00:00, 841.51it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 894.68it/s]
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+392 examples, avg 763 tokens
+resumed from step 240 (micro 960)
+step 245/294 loss 0.1390 (6790s)
+step 250/294 loss 0.1395 (6927s)
+step 255/294 loss 0.1493 (7053s)
+step 260/294 loss 0.1549 (7181s)
+step 265/294 loss 0.1342 (7313s)
+step 270/294 loss 0.1747 (7451s)
+step 275/294 loss 0.1379 (7587s)
+step 280/294 loss 0.1593 (7731s)
+step 285/294 loss 0.1384 (7875s)
+step 290/294 loss 0.1380 (8006s)
+step 294/294 loss 0.1020 (8110s)
+saved adapter -> /tmp/claude-0/s/532322430084/scratchpad/lora_v5 in 8111s

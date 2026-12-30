@@ -74,3 +74,10 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   Built flush, so every link touches. 41/41 pass. Leak check: max word overlap with an eval brief 0.42.
   By-eye check fixed one brief that didn't match its map.
 - Run 5: 392 maps, links format, same settings as run 4. Only the data changed, so any change vs run 4 comes from batch 12.
+
+### 2026-12-30: run 5 result (392 maps, + batch 12 turns)
+- **17/30 pass**, flat vs run 4 (18). Per brief: gained eval_017, 018, 027; lost 019, 020, 023, 029. Within noise for 30 briefs.
+- Maps with a link between rooms that don't touch: 9 -> 7.
+- By eye the shapes follow turn words more often (eval_003 turns left, eval_004 turns right twice, eval_018 is a real T),
+  but the model still fumbles the last placement (goal level with start, goal linked to a room it doesn't touch).
+- Conclusion: more teacher data alone has stalled around 17-18/30 for this 0.5B model.
