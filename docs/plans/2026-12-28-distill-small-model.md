@@ -68,3 +68,9 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   A gate pass does not mean the map matches the brief.
 - Caveat: v4 changed both the format and the data size (+63 maps), so the gain can't be fully split between them.
 - Trainer now saves resumable checkpoints every 20 steps (the first v4 attempt hit the 2-hour job limit at step 240).
+
+### 2026-12-30: batch 12 + run 5 started
+- Batch 12: 41 maps of turns, T-junctions, forks and loops (left = west, right = east, as in the eval briefs).
+  Built flush, so every link touches. 41/41 pass. Leak check: max word overlap with an eval brief 0.42.
+  By-eye check fixed one brief that didn't match its map.
+- Run 5: 392 maps, links format, same settings as run 4. Only the data changed, so any change vs run 4 comes from batch 12.
