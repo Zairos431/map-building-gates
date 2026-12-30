@@ -1,0 +1,118 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:02<11:39,  2.42s/it]Loading weights:   4%|▍         | 12/290 [00:02<00:46,  5.95it/s]Loading weights:  10%|▉         | 28/290 [00:03<00:20, 12.77it/s]Loading weights:  18%|█▊        | 52/290 [00:03<00:09, 25.33it/s]Loading weights:  20%|█▉        | 57/290 [00:03<00:09, 24.41it/s]Loading weights:  22%|██▏       | 64/290 [00:03<00:08, 26.68it/s]Loading weights:  25%|██▍       | 72/290 [00:04<00:09, 23.54it/s]Loading weights:  27%|██▋       | 77/290 [00:04<00:08, 24.62it/s]Loading weights:  28%|██▊       | 81/290 [00:05<00:11, 17.77it/s]Loading weights:  30%|███       | 88/290 [00:05<00:14, 13.94it/s]Loading weights:  34%|███▍      | 100/290 [00:06<00:12, 15.80it/s]Loading weights:  41%|████      | 119/290 [00:07<00:08, 20.06it/s]Loading weights:  43%|████▎     | 124/290 [00:07<00:07, 21.82it/s]Loading weights:  44%|████▍     | 127/290 [00:07<00:10, 15.98it/s]Loading weights:  47%|████▋     | 136/290 [00:08<00:08, 18.20it/s]Loading weights:  51%|█████     | 148/290 [00:08<00:05, 25.11it/s]Loading weights:  53%|█████▎    | 155/290 [00:08<00:05, 26.72it/s]Loading weights:  55%|█████▍    | 159/290 [00:08<00:04, 26.58it/s]Loading weights:  56%|█████▌    | 163/290 [00:08<00:05, 24.50it/s]Loading weights:  58%|█████▊    | 169/290 [00:09<00:05, 24.05it/s]Loading weights:  59%|█████▉    | 172/290 [00:09<00:06, 16.90it/s]Loading weights:  60%|██████    | 175/290 [00:09<00:06, 17.56it/s]Loading weights:  62%|██████▏   | 181/290 [00:10<00:06, 17.00it/s]Loading weights:  65%|██████▍   | 188/290 [00:10<00:04, 21.16it/s]Loading weights:  66%|██████▌   | 191/290 [00:10<00:04, 20.72it/s]Loading weights:  67%|██████▋   | 195/290 [00:10<00:04, 19.54it/s]Loading weights:  68%|██████▊   | 198/290 [00:11<00:06, 15.10it/s]Loading weights:  71%|███████▏  | 207/290 [00:11<00:04, 16.75it/s]Loading weights:  74%|███████▍  | 216/290 [00:11<00:03, 21.77it/s]Loading weights:  76%|███████▌  | 219/290 [00:12<00:03, 18.23it/s]Loading weights:  76%|███████▌  | 221/290 [00:12<00:04, 15.34it/s]Loading weights:  79%|███████▊  | 228/290 [00:12<00:03, 15.60it/s]Loading weights:  80%|████████  | 232/290 [00:12<00:03, 17.70it/s]Loading weights:  82%|████████▏ | 239/290 [00:13<00:02, 19.60it/s]Loading weights:  83%|████████▎ | 242/290 [00:13<00:02, 20.47it/s]Loading weights:  84%|████████▍ | 245/290 [00:13<00:02, 21.38it/s]Loading weights:  86%|████████▌ | 249/290 [00:13<00:02, 15.15it/s]Loading weights:  89%|████████▊ | 257/290 [00:14<00:01, 21.90it/s]Loading weights:  91%|█████████ | 263/290 [00:14<00:01, 17.83it/s]Loading weights:  92%|█████████▏| 266/290 [00:14<00:01, 18.90it/s]Loading weights:  93%|█████████▎| 269/290 [00:15<00:01, 12.75it/s]Loading weights:  96%|█████████▌| 278/290 [00:15<00:00, 18.05it/s]Loading weights:  97%|█████████▋| 281/290 [00:15<00:00, 18.77it/s]Loading weights: 100%|██████████| 290/290 [00:15<00:00, 18.61it/s]
+try 1: 30 briefs (greedy)
+eval_001 PASS | brief OK
+eval_002 PASS | brief MISS: rooms: want 4, got 3
+eval_003 FAIL D-MAP-02,D-EXIT-01,D-EXIT-03,D-GOAL-01,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_004 FAIL D-ROOM-03,D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_005 FAIL D-ROOM-03 | brief OK
+eval_006 PASS | brief MISS: grunts in goal: want 4, got 3
+  try 1: 6/30 done, 47s
+eval_007 PASS | brief MISS: grunts: want 1 in each mid room, off in ['middle']
+eval_008 PASS | brief OK
+eval_009 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_010 PASS | brief MISS: middle room: want one 4 x 4
+eval_011 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_012 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+  try 1: 12/30 done, 104s
+eval_013 PASS | brief OK
+eval_014 PASS | brief MISS: corridor: want a middle room <= 4 m wide and long
+eval_015 PASS | brief MISS: rooms: want 4, got 3; grunts: want 1 in each all room, off in ['start']
+eval_016 PASS | brief OK
+eval_017 PASS | brief OK
+eval_018 PASS | brief OK
+  try 1: 18/30 done, 158s
+eval_019 FAIL D-MAP-02,D-EXIT-01,D-EXIT-03,D-GOAL-01,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_020 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: start: want a side room (off the path) with health
+eval_021 PASS | brief MISS: start: want a small room (area <= 36), got 96; sizes: want the room after the start bigger than the start; grunts in goal: want 2, got 1
+eval_022 FAIL D-ROOM-03,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_023 FAIL D-ENEMY-02 | brief MISS: sizes: want rooms to get smaller toward the goal, got [36, 48, 48]
+eval_024 PASS | brief OK
+  try 1: 24/30 done, 216s
+eval_025 PASS | brief MISS: goal shape: want long east-west (w >= 1.5 d), got 16 x 12
+eval_026 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_027 PASS | brief OK
+eval_028 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: hub: want a room with 4+ exits, got at most 2; hub: want the goal off the west wall of a 4-exit room
+eval_029 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_030 PASS | brief OK
+  try 1: 30/30 done, 267s
+after try 1: rules 17/30, rules+brief 9/30
+try 2: 21 briefs (sampled)
+eval_002 PASS | brief MISS: rooms: want 4, got 3
+eval_003 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief OK
+eval_004 PASS | brief MISS: path shape: want /e[^e]+e/, got 'ses'
+eval_005 PASS | brief OK
+eval_006 FAIL D-MAP-02,D-ROOM-02,D-EXIT-01,D-EXIT-03,D-GOAL-01,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_007 PASS | brief MISS: grunts: want 1 in each mid room, off in ['middle']
+  try 2: 6/21 done, 327s
+eval_009 FAIL D-PAL-01 | brief MISS: loop: want True, got False; start exits: want 2+, got 1
+eval_010 PASS | brief MISS: middle room: want one 4 x 4; big rooms: want start and goal area >= 64, got 36 and 160
+eval_011 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_012 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_014 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: corridor: want a middle room <= 4 m wide and long
+eval_015 PASS | brief MISS: rooms: want 4, got 3; grunts: want 1 in each all room, off in ['start']
+  try 2: 12/21 done, 389s
+eval_019 FAIL D-MAP-02,D-EXIT-01,D-EXIT-03,D-GOAL-01,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_020 PASS | brief MISS: start: want a side room (off the path) with health
+eval_021 PASS | brief MISS: start: want a small room (area <= 36), got 96; sizes: want the room after the start bigger than the start; grunts in goal: want 2, got 1
+eval_022 FAIL D-ROOM-03,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_023 PASS | brief MISS: sizes: want rooms to get smaller toward the goal, got [36, 32, 100]
+eval_025 PASS | brief OK
+  try 2: 18/21 done, 451s
+eval_026 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_028 FAIL D-ENEMY-02 | brief MISS: hub: want a room with 4+ exits, got at most 2; hub: want the goal off the west wall of a 4-exit room
+eval_029 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+  try 2: 21/21 done, 487s
+after try 2: rules 19/30, rules+brief 11/30
+try 3: 19 briefs (sampled)
+eval_002 PASS | brief MISS: rooms: want 4, got 3
+eval_003 FAIL D-MAP-02,D-EXIT-01,D-EXIT-03,D-GOAL-01,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_004 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: path shape: want /e[^e]+e/, got 'ses'
+eval_006 PASS | brief MISS: goal width: want 12+ m, got 10; grunts in goal: want 4, got 3
+eval_007 FAIL D-ENEMY-02 | brief MISS: grunts: want 1, got 3; grunts: want 1 in each mid room, off in ['middle']
+eval_009 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+  try 3: 6/19 done, 545s
+eval_010 PASS | brief MISS: middle room: want one 4 x 4
+eval_011 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_012 FAIL D-ROOM-03,D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_014 PASS | brief MISS: corridor: want a middle room <= 4 m wide and long
+eval_015 PASS | brief MISS: rooms: want 4, got 3; grunts: want 1 in each all room, off in ['start', 'middle']
+eval_019 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+  try 3: 12/19 done, 611s
+eval_020 PASS | brief MISS: start: want a side room (off the path) with health
+eval_021 PASS | brief MISS: start: want a small room (area <= 36), got 96; grunts in goal: want 2, got 1
+eval_022 FAIL D-ROOM-01,D-ROOM-02,D-EXIT-01,D-EXIT-02,D-EXIT-03,D-ENEMY-02,D-ID-01 | brief MISS: no connected path from start to goal
+eval_023 FAIL D-EXIT-01,D-EXIT-03,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_026 FAIL D-EXIT-01,D-EXIT-03,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_028 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: hub: want a room with 4+ exits, got at most 2; hub: want the goal off the west wall of a 4-exit room
+  try 3: 18/19 done, 685s
+eval_029 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+  try 3: 19/19 done, 701s
+after try 3: rules 18/30, rules+brief 11/30
+try 4: 19 briefs (sampled)
+eval_002 PASS | brief MISS: rooms: want 4, got 3
+eval_003 PASS | brief MISS: path shape: want /^s?w+$/, got 'sws'
+eval_004 PASS | brief MISS: path shape: want /e[^e]+e/, got 'ses'
+eval_006 PASS | brief MISS: corridor: want a narrow room (<= 4 m wide, long) right before the goal; grunts in goal: want 4, got 5
+eval_007 PASS | brief MISS: grunts: want 1 in each mid room, off in ['middle']
+eval_009 PASS | brief MISS: loop: want True, got False; start exits: want 2+, got 1
+  try 4: 6/19 done, 767s
+eval_010 PASS | brief MISS: middle room: want one 4 x 4; big rooms: want start and goal area >= 64, got 36 and 192
+eval_011 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_012 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_014 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: corridor: want a middle room <= 4 m wide and long
+eval_015 PASS | brief MISS: rooms: want 4, got 3; grunts: want 1 in each all room, off in ['start']
+eval_019 FAIL D-MAP-02,D-EXIT-01,D-EXIT-03,D-GOAL-01,D-ENEMY-02 | brief MISS: no connected path from start to goal
+  try 4: 12/19 done, 834s
+eval_020 PASS | brief MISS: start: want a side room (off the path) with health
+eval_021 FAIL D-ENEMY-02 | brief OK
+eval_022 PASS | brief MISS: zigzag: want the path to swing east and west, got 'ses'
+eval_023 PASS | brief MISS: sizes: want rooms to get smaller toward the goal, got [36, 48, 48]
+eval_026 FAIL D-ROOM-02,D-ROOM-03,D-EXIT-01,D-EXIT-03,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_028 PASS | brief MISS: hub: want a room with 4+ exits, got at most 2; hub: want the goal off the west wall of a 4-exit room
+  try 4: 18/19 done, 895s
+eval_029 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: path shape: want /^ws+e$/, got 'ws'
+  try 4: 19/19 done, 911s
+after try 4: rules 23/30, rules+brief 11/30
+pass rate: 23/30 (77%)
+on brief: 12/30; rules + brief: 11/30
+failed gates: D-EXIT-01 x6, D-EXIT-03 x6, D-ENEMY-02 x3, D-EXIT-02 x2, D-MAP-02 x1, D-GOAL-01 x1, D-ROOM-02 x1, D-ROOM-03 x1

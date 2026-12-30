@@ -91,9 +91,13 @@ def main(argv: list[str] | None = None) -> int:
                 except LayoutError:
                     layout = None
                 miss = check(layout, facts[b["id"]]) if b["id"] in facts else []
-                best[b["id"]] = {"id": b["id"], "brief": b["brief"], "raw": raw, "layout": layout,
-                                 "ok": grade.ok, "failed": grade.failed, "detail": grade.detail,
-                                 "brief_miss": miss, "try": attempt}
+                row = {"id": b["id"], "brief": b["brief"], "raw": raw, "layout": layout,
+                       "ok": grade.ok, "failed": grade.failed, "detail": grade.detail,
+                       "brief_miss": miss, "try": attempt}
+                old = best.get(b["id"])
+                rank = lambda r: (done(r), r["ok"], not r["brief_miss"], -len(r["failed"]) - len(r["brief_miss"]))
+                if old is None or rank(row) > rank(old):  # keep the better attempt
+                    best[b["id"]] = row
                 print(f"{b['id']} {'PASS' if grade.ok else 'FAIL ' + ','.join(grade.failed)}"
                       f" | brief {'OK' if not miss else 'MISS: ' + '; '.join(miss)}", flush=True)
             print(f"  try {attempt}: {i + len(chunk)}/{len(todo)} done, {time.time() - t0:.0f}s", flush=True)

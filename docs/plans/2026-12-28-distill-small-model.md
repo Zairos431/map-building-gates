@@ -103,3 +103,9 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   names ("mz"/"pz"), which gate-lint silently ignored, so run 5 trained on 2 "loop" maps that were not loops.
   Fixed and the training set rebuilt. Possible gate-lint gap: unknown side names are accepted without a warning.
 - `evaluate.py --need-brief`: retries continue until a map passes rules and brief.
+- Run 5, 4 tries with --need-brief: rules + brief 9 -> 11 -> 11 -> 11 (on brief 12/30, ~15 min of retries).
+  Only eval_005 and eval_025 got rescued. Retries help little: when the model misreads a brief it misreads it every try.
+- Fixed in evaluate.py: a later failed try used to overwrite a better earlier one (rules count dipped 19 -> 18);
+  now the better attempt is kept. The 11 is unaffected.
+- Where it stands: about 1 in 3 briefs come out both valid and on-brief. Main misses: room counts, loops, zigzags,
+  final turns, and hub rooms with 4 exits.
