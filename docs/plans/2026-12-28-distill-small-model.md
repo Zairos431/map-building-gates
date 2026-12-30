@@ -81,3 +81,12 @@ Goal: a small local model that turns a one-line design brief into a map that pas
 - By eye the shapes follow turn words more often (eval_003 turns left, eval_004 turns right twice, eval_018 is a real T),
   but the model still fumbles the last placement (goal level with start, goal linked to a room it doesn't touch).
 - Conclusion: more teacher data alone has stalled around 17-18/30 for this 0.5B model.
+
+### 2026-12-30: run 5 with up to 4 tries per brief
+- Gate pass: 17 (try 1, same as the plain run) -> 19 -> 22 -> **24/30** after 4 tries. About 11.5 min for all retries.
+- But by eye, most of the 7 rescued maps ignore their brief: eval_005 closet on the west not east; eval_009 "loop" is a
+  straight line; eval_012 has 4 rooms not 5; eval_022 "zigzag" is straight; eval_023 rooms get bigger, not smaller;
+  eval_029 never goes east. Retries mostly find a simpler map that passes the rules.
+- Some greedy passes miss the brief too (eval_006 has 3 grunts not 4; eval_015 has 3 rooms not 4, start has no grunt).
+- Lesson: gate-lint only checks the rules. We need a brief-match check (room count, grunt count, goal direction)
+  before scores mean "the model did what was asked". Eye estimate: about 15/30 are both valid and on-brief.
