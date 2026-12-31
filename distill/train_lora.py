@@ -34,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--ckpt-every", type=int, default=20, help="save a resumable checkpoint every N steps")
     parser.add_argument("--resume", action="store_true", help="continue from <out>/ckpt.pt if it exists")
+    parser.add_argument("--bf16-base", action="store_true", help="hold the frozen base model in bf16 (halves memory)")
+    parser.add_argument("--grad-checkpoint", action="store_true", help="recompute activations to save memory")
     args = parser.parse_args(argv)
 
     import torch
@@ -43,7 +45,12 @@ def main(argv: list[str] | None = None) -> int:
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     tok = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.float32)
+    model = AutoModelForCausalLM.from_pretrained(
+        args.model, dtype=torch.bfloat16 if args.bf16_base else torch.float32
+    )
+    if args.grad_checkpoint:
+        model.gradient_checkpointing_enable()
+        model.enable_input_require_grads()
     model = get_peft_model(
         model,
         LoraConfig(
@@ -54,6 +61,10 @@ def main(argv: list[str] | None = None) -> int:
             task_type="CAUSAL_LM",
         ),
     )
+    if args.bf16_base:  # keep the small trainable LoRA weights in full precision
+        for p in model.parameters():
+            if p.requires_grad:
+                p.data = p.data.float()
     model.print_trainable_parameters()
 
     examples = []
