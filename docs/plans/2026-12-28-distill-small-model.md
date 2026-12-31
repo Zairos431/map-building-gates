@@ -109,3 +109,10 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   now the better attempt is kept. The 11 is unaffected.
 - Where it stands: about 1 in 3 briefs come out both valid and on-brief. Main misses: room counts, loops, zigzags,
   final turns, and hub rooms with 4 exits.
+
+### 2026-12-31: run 6 started (1.5B model)
+- Qwen2.5-1.5B-Instruct downloaded (2.9 GB; first try hit a Hugging Face rate limit, second worked).
+- Plain fp32 training ran out of memory (>13.5 GB of 15). Now the frozen base is held in bf16 and activations are
+  recomputed (gradient checkpointing); LoRA weights stay fp32. Peak 5.4 GB, ~12.7 s per map, ~4 h for 3 epochs.
+- Same data (392 maps, links format, loop maps fixed) and settings as run 5. Changes vs run 5: model size, bf16 base
+  during training, and the 2 fixed loop maps. Scoring merges the adapter into a full-precision base.
