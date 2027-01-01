@@ -1,0 +1,82 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3768.01it/s]
+/usr/local/lib/python3.13/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+392 examples, avg 763 tokens
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 5/294 loss 0.8841 (257s)
+step 10/294 loss 0.5647 (509s)
+step 15/294 loss 0.4248 (754s)
+step 20/294 loss 0.3620 (1009s)
+step 25/294 loss 0.3282 (1218s)
+step 30/294 loss 0.2972 (1451s)
+step 35/294 loss 0.2611 (1707s)
+step 40/294 loss 0.2774 (1962s)
+step 45/294 loss 0.3073 (2223s)
+step 50/294 loss 0.2695 (2474s)
+step 55/294 loss 0.2817 (2718s)
+step 60/294 loss 0.2696 (2963s)
+step 65/294 loss 0.2436 (3202s)
+step 70/294 loss 0.2577 (3449s)
+step 75/294 loss 0.2333 (3709s)
+step 80/294 loss 0.2328 (3977s)
+step 85/294 loss 0.2042 (4210s)
+step 90/294 loss 0.2073 (4454s)
+step 95/294 loss 0.2212 (4712s)
+step 100/294 loss 0.2276 (4964s)
+step 105/294 loss 0.1874 (5208s)
+step 110/294 loss 0.1646 (5478s)
+step 115/294 loss 0.1724 (5721s)
+step 120/294 loss 0.1757 (5953s)
+step 125/294 loss 0.1615 (6184s)
+step 130/294 loss 0.1812 (6432s)
+step 135/294 loss 0.1669 (6654s)
+step 140/294 loss 0.1842 (6886s)
+step 145/294 loss 0.1921 (7116s)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3540.76it/s]
+/usr/local/lib/python3.13/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+392 examples, avg 763 tokens
+resumed from step 140 (micro 560)
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 145/294 loss 0.1921 (7116s)
+step 150/294 loss 0.1846 (7355s)
+step 155/294 loss 0.1804 (7615s)
+step 160/294 loss 0.1818 (7859s)
+step 165/294 loss 0.1638 (8109s)
+step 170/294 loss 0.1403 (8343s)
+step 175/294 loss 0.1416 (8563s)
+step 180/294 loss 0.1748 (8801s)
+step 185/294 loss 0.1678 (9028s)
+step 190/294 loss 0.1762 (9253s)
+step 195/294 loss 0.1589 (9476s)
+step 200/294 loss 0.1401 (9698s)
+step 205/294 loss 0.1327 (9929s)
+step 210/294 loss 0.1371 (10164s)
+step 215/294 loss 0.1242 (10401s)
+step 220/294 loss 0.1163 (10638s)
+step 225/294 loss 0.1264 (10879s)
+step 230/294 loss 0.1327 (11111s)
+step 235/294 loss 0.1229 (11355s)
+step 240/294 loss 0.1206 (11625s)
+step 245/294 loss 0.1123 (11875s)
+step 250/294 loss 0.1104 (12146s)
+step 255/294 loss 0.1255 (12412s)
+step 260/294 loss 0.1284 (12666s)
+step 265/294 loss 0.1060 (12937s)
+step 270/294 loss 0.1376 (13210s)
+step 275/294 loss 0.1089 (13489s)
+step 280/294 loss 0.1288 (13760s)
+step 285/294 loss 0.1186 (14054s)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3823.79it/s]
+/usr/local/lib/python3.13/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+392 examples, avg 763 tokens
+resumed from step 280 (micro 1120)
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 285/294 loss 0.1186 (14006s)
+step 290/294 loss 0.1116 (14270s)
+step 294/294 loss 0.0871 (14469s)
+saved adapter -> /tmp/claude-0/s/532322430084/scratchpad/lora_v6 in 14469s

@@ -1,0 +1,41 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:20,  4.18it/s]Loading weights:  33%|███▎      | 113/338 [00:00<00:00, 404.25it/s]Loading weights:  51%|█████     | 173/338 [00:00<00:00, 398.64it/s]Loading weights:  66%|██████▋   | 224/338 [00:00<00:00, 380.87it/s]Loading weights:  80%|███████▉  | 269/338 [00:00<00:00, 351.71it/s]Loading weights:  91%|█████████▏| 309/338 [00:00<00:00, 309.02it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 327.74it/s]
+try 1: 30 briefs (greedy)
+eval_001 PASS | brief OK
+eval_002 PASS | brief MISS: grunts: want them only in the last 2 rooms, got [0, 1, 0, 1]
+eval_003 PASS | brief OK
+eval_004 FAIL D-ROOM-03,D-EXIT-01 | brief MISS: path shape: want /e[^e]+e/, got 'sens'
+eval_005 PASS | brief OK
+eval_006 PASS | brief OK
+  try 1: 6/30 done, 137s
+eval_007 PASS | brief MISS: grunts: want 1, got 2
+eval_008 PASS | brief OK
+eval_009 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: loop: want True, got False; start exits: want 2+, got 1
+eval_010 PASS | brief MISS: middle room: want one 4 x 4
+eval_011 PASS | brief OK
+eval_012 FAIL D-ROOM-03 | brief OK
+  try 1: 12/30 done, 278s
+eval_013 PASS | brief OK
+eval_014 FAIL D-EXIT-01,D-EXIT-03 | brief MISS: no connected path from start to goal
+eval_015 PASS | brief MISS: rooms: want 4, got 3; grunts: want 1 in each all room, off in ['start']
+eval_016 PASS | brief OK
+eval_017 FAIL D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief OK
+eval_018 PASS | brief MISS: T-junction: want a room with two dead-end arms (health in each) and the path going straight on
+  try 1: 18/30 done, 417s
+eval_019 PASS | brief MISS: drift: want each room further east, got x [0.0, 0.0, 8.0]
+eval_020 PASS | brief MISS: start: want a side room (off the path) with health
+eval_021 PASS | brief OK
+eval_022 FAIL D-ENEMY-02 | brief OK
+eval_023 PASS | brief OK
+eval_024 FAIL D-ROOM-03,D-EXIT-01,D-EXIT-02,D-EXIT-03 | brief MISS: no connected path from start to goal
+  try 1: 24/30 done, 544s
+eval_025 PASS | brief MISS: goal shape: want long east-west (w >= 1.5 d), got 10 x 10
+eval_026 PASS | brief MISS: goal: want it to be a side room off a room with 3+ exits
+eval_027 PASS | brief OK
+eval_028 FAIL D-MAP-02,D-EXIT-01,D-EXIT-03,D-GOAL-01,D-ENEMY-02 | brief MISS: no connected path from start to goal
+eval_029 PASS | brief OK
+eval_030 PASS | brief OK
+  try 1: 30/30 done, 676s
+after try 1: rules 22/30, rules+brief 13/30
+pass rate: 22/30 (73%)
+on brief: 16/30; rules + brief: 13/30
+failed gates: D-EXIT-01 x6, D-EXIT-03 x5, D-ROOM-03 x3, D-EXIT-02 x3, D-ENEMY-02 x2, D-MAP-02 x1, D-GOAL-01 x1

@@ -116,3 +116,11 @@ Goal: a small local model that turns a one-line design brief into a map that pas
   recomputed (gradient checkpointing); LoRA weights stay fp32. Peak 5.4 GB, ~12.7 s per map, ~4 h for 3 epochs.
 - Same data (392 maps, links format, loop maps fixed) and settings as run 5. Changes vs run 5: model size, bf16 base
   during training, and the 2 fixed loop maps. Scoring merges the adapter into a full-precision base.
+
+### 2027-01-01: run 6 result (1.5B model)
+- Training: 294 steps in 3 chunks (the 2-hour limit twice), 14469 s total, final loss 0.087 (0.5B run 5: 0.102).
+- **Rules 22/30, on brief 16/30, both 13/30** (run 5: 17 / 10 / 9). Single try, no retries.
+- Both (rules + brief) vs run 5: gained eval_003, 005, 006, 011, 021, 023, 029; lost eval_017, 018, 024.
+- Still missed: loops (009), T-junction (018), four-door hub (028), exact room and grunt counts (002, 007, 015),
+  the 4 x 4 connector (010), a long east-west goal (025).
+- The bigger model is the first change since the links format that clearly moved brief matching.
